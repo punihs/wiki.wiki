@@ -1,8 +1,9 @@
 First we need to set this properties in old server (staging-mysql1.shoppre.com)
 
 **Edit and add below entries to file**
-  ```sh sudo nano ~/.my.cnf
-~~~
+  ```sh 
+sudo nano ~/.my.cnf
+
 
 [mysqldump]
 host=staging-mysql1.shoppre.com
@@ -14,7 +15,7 @@ host=staging-mysql1.shoppre.com
 user=pulse
 password='password'
 
-
+~~~
 
 
 
