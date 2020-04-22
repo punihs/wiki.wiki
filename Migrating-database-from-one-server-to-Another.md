@@ -6,12 +6,12 @@ Edit and add below entries to file
 [mysqldump]
 host=staging-mysql1.shoppre.com
 user=pulse
-password='X*vf^35$R`ea-"c2'
+password='password'
 
 [mysql]
 host=staging-mysql1.shoppre.com
 user=pulse
-password='X*vf^35$R`ea-"c2'
+password='password'
 
 
 
