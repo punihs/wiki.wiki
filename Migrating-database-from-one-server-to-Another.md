@@ -5,15 +5,6 @@ First we need to set this properties in old server (staging-mysql1.shoppre.com)
 sudo nano ~/.my.cnf
 
 
-[mysqldump]
-host=staging-mysql1.shoppre.com
-user=pulse
-password='password'
-
-[mysql]
-host=staging-mysql1.shoppre.com
-user=pulse
-password='password'
 
 ~~~
 
