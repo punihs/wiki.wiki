@@ -1,4 +1,4 @@
-** copy /usr/bin/minio to new server in same path(rsynch)**
+**copy /usr/bin/minio to new server in same path(rsynch)**
 
 ```ssh
 rsync -avh pulse@172.104.57.71:~/usr/bin/minio /usr/bin
