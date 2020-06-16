@@ -5,6 +5,7 @@
 #### Step1: Download the WordPress project form https://wordpress.org using the below command.
 
 $ wget https://wordpress.org/latest.zip
+
 UNZIP the folder
 
 #### Step2: create nginx conf file and paste the below code and change your domain name
