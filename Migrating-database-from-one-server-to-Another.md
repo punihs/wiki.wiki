@@ -18,10 +18,10 @@ password='password'
 
 **migarting All databse at once**
   ```sh
-ssh pulse@staging-mysql1.shoppre.com "mysqldump --all-databases" | mysql -u pulse -p
+ssh pulse@hostname "mysqldump --all-databases" | mysql -u pulse -p
  ```
 
 **migarting One database at once**
   ```sh
-ssh pulse@staging-mysql1.shoppre.com "mysqldump shoppre_campaign"  | mysql shoppre_campaign -u pulse -p
+ssh pulse@hostname "mysqldump shoppre_campaign"  | mysql shoppre_campaign -u pulse -p
  ```
