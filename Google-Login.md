@@ -1,0 +1,1 @@
+Add http://127.0.0.7/signin?type=google in google redirect uri
