@@ -1,0 +1,205 @@
+# EmailQ
+Clone of Amazon SES Server
+includes maildev(clone of Gmail)
+```
+npm i
+cp sample.env .env
+
+npm run clear-db
+npm run migrate
+npm run dev
+npm run maildev
+```
+
+### Verify
+- emailq (AWS SES): http://localhost:1587
+
+```
+yum install awscli -y
+aws configure
+# refer emailq/.env for AWSAccessKeyId and AWSSecretKey, AWSRegion
+npm run create-template
+npm run send-email
+
+```
+- maildev UI: open http://localhost:1080
+
+emailq uses nodemailer to convert aws/json received via api to any smtp service like gmail, maildev
+
+
+EmailQ is an open source email server compatible with Amazon SES APIs
+
+Don't forgot to Join [slack for help](https://join.slack.com/t/emailq/shared_invite/enQtMzg4MDA0MDcyMDM2LTFhZTNhYzQwMzVkYWVmODRhYTdiMjI3YTc5ZWMxZDUyOWIxYmI3MDliMWQxMGZlMmQwNzk4Yjg4MmRmOGFjYTU):
+
+[Amazon SES Docs](https://docs.aws.amazon.com/ses/latest/APIReference/Welcome.html)
+
+**Available APIs**
+
+- CreateTemplate
+- SendEmail
+- SendBulkTemplatedEmail
+- SendTemplatedEmail
+- SendRawEmail
+- UpdateTemplate
+- GetSendQuota - dummy
+- SetIdentityNotificationTopic - dummy
+
+**Important Features Pending**:
+
+- Sending Statistics
+- Dedicated IPs
+- Reputation Dashboard
+- Bounce Handling
+- List Unsubscribe Headers
+- Return Path
+- IP Warmup
+- SNS & SQS Notification
+- Render Failures
+- ConfigurationSet (Click and Open Tracking, IP Pool)
+- Feedback Loop
+- Simplified Integration with Haraka SMTP (DKIM, SPF, DMARC)
+- Email Verification
+- Suppressions
+- SMTP Settings
+- Mailbox Simulator
+- UI
+
+
+**Other considerations**-
+
+- First Test in Local Machine using maildev `npm install -g maildev && maildev`
+
+https://github.com/manjeshpv/emailq/wiki/Development-Settings
+
+Report issues: https://github.com/manjeshpv/emailq/issues
+
+Support for Mail for Good - https://github.com/manjeshpv/emailq/wiki/Mail-for-Good-Support
+
+##### EmailQ Server Installation
+
+Step 1 : Switch user to root using `sudo -i`, Create `nano ~/.emailq` file and add the following
+```sh
+  AWSAccessKeyId="ABCD"
+  AWSSecretKey="ABCD"
+  AWSEndPoint=http://localhost:1587
+  AWSRegion=us-west-2
+
+  # AWS SES Domain Identity
+  DOMAIN_IDENTITY=verified-domain.com
+
+  ## AWS Email Identity
+  EMAIL_IDENTITY=youremail@yourdomain.com
+
+  # SMTP Settings to Delivery Email
+  SMTP_HOST=smtp.gmail.com
+  SMTP_SECURE=false
+  SMTP_IGNORETLS=true
+  SMTP_PORT=587
+  # you can use SMTP_PORT=1025 for development with maildev `npm i -g maildev; maildev`
+  SMTP_AUTH_USER='majeshpv@gmail.com'
+  SMTP_AUTH_PASS='secret'
+```
+
+Step 2 : Install node version 8.1.11 or greater
+```sh
+yum install nodejs
+npm install -g n
+n lts
+
+```
+
+Step 4 : Install emailq.
+```sh
+cd ~
+git clone https://github.com/shoppreparcels/parcel
+cd parcel/emailq
+npm install
+nano .env
+npm start
+```
+
+Step 6: Run emailq on systemd
+
+```sh
+cd /etc/nginx/conf.d/
+sudo nano ses.example.com.conf
+```
+
+Paste the following
+
+```sh
+server {
+ listen  80;
+ server_name    ses.example.com;
+ return         301 https://$server_name$request_uri;
+}
+
+server {
+  listen 443 ssl;
+  server_name ses.example.com;
+  ssl on;
+  ssl_certificate /etc/nginx/ssl/ssl-bundle.crt;
+  ssl_certificate_key /etc/nginx/ssl/example.com-ssl.key;
+
+    location / {
+        # SendRawEmail with attachments limited to 10MB as per AWS SES Limits
+        client_max_body_size 10M;
+        proxy_pass http://127.0.0.1:1587;
+    }
+  }
+```
+
+```sh
+# test nginx settings
+sudo nginx -t
+sudo systemctl restart nginx.
+sudo systemctl status nginx.
+```
+
+Step 7: Create systemd unit: Systemd will keep emailq up and running
+
+```sh
+cd /etc/systemd/system
+sudo nano emailq.service
+```
+Paste the following code
+
+```sh
+[Unit]
+Description=EmailQ
+After=syslog.target
+
+[Service]
+WorkingDirectory=/home/pulse/shoppreparcels/parcel/emailq
+ExecStart=/usr/local/bin/node server/app
+ExecReload=/usr/bin/kill -HUP $MAINPID
+Restart=always
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=emailq
+User=pulse
+Group=pulse
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```sh
+# to check unit status
+sudo systemctl status emailq
+
+# start emailq on startup
+sudo systemctl enable emailq
+
+# start emailq now
+sudo systemctl start emailq
+
+# check emailq running status
+sudo systemctl status emailq
+
+## to check fo error
+journalctl -u emailq -f
+journalctl -u emailq -l
+```
+
+
