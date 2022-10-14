@@ -1,3 +1,5 @@
+# video https://www.youtube.com/watch?v=wFqLRRFlxNE
+
 step 1: Install docker
 
 step 2: install ./install.sh from self hosted file
