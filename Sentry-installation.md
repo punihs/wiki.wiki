@@ -32,3 +32,8 @@ mail.use-ssl: false
 
 mail.from: ''
 
+
+
+
+#reload sentry
+docker-compose restart
