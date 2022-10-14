@@ -11,7 +11,7 @@ Edit sentry.config.yml
 # Mail Server #
 ###############
 
-# mail.backend: 'smtp'  # Use dummy if you want to disable email entirely
+#mail.backend: 'smtp'  # Use dummy if you want to disable email entirely
 mail.host: 'email-smtp.us-east-1.amazonaws.com'
 mail.port: 25
 mail.username: '' // smtp user name
