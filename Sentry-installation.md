@@ -35,5 +35,6 @@ mail.from: ''
 
 
 
-#reload sentry
+# Reload sentry
+
 docker-compose restart
