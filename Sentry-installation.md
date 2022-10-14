@@ -1,5 +1,7 @@
 step 1: Install docker
+
 step 2: install ./install.sh from self hosted file
+
 step 3: nginx setup
 
 
