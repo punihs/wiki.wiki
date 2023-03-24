@@ -15,68 +15,50 @@ sudo yum localinstall mysql57-community-release-el7-11.noarch.rpm
 sudo yum install mysql-community-server -y 
 ```
 the MySQL has been successfully installed. We will start the service of MySQL with the following command.
+```
 sudo systemctl start mysqld
-Before proceeding further, we will copy the temporary password with the following command.
+```
+
+# Before proceeding further, we will copy the temporary password with the following command.
+```
 grep 'temporary password' /var/log/mysqld.log
-Then;
+```
+# Then;
+```
 sudo mysql_secure_installation
- 
-
-
-
-
+``` 
 
 
 
 
     
-Updating System Packages on CentOS
+# Updating System Packages on CentOS
 It is always recommended that you update the system to the latest packages before beginning any major installations. This is done with the command below:
+```
 sudo yum update
 Installing Nginx
 Install Nginx using the CentOS package manager yum as shown below:
 sudo yum install nginx
- 
-Checking Nginx Version
+ ```
+# Checking Nginx Version
 After installation, you can check the installed version of the Nginx web server on your CentOS 7 server by issuing the following command:
+```
 sudo nginx -v
+```
 
 
-
-Install phpMyAdmin
+# Install phpMyAdmin
 Install phpMyAdmin using the CentOS package manager yum as shown below:
-
+```
 sudo yum -y install phpmyadmin
- 
-Configure phpMyAdmin
+```` 
+# Configure phpMyAdmin
 After successfully installing phpMyAdmin, we are going to create a virtual host configuration as phpMyAdmin does not automatically create one itself.
 Create a virtual host file named phpMyAdmin.conf in the /etc/nginx/conf.d.
 sudo nano /etc/nginx/conf.d/phpMyAdmin.conf
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+# nginx conf file
 
 server {
   listen  80;
@@ -104,40 +86,45 @@ server {
     fastcgi_buffers 4 16k;
    }
 }
- 
+ ```
 sudo systemctl restart nginx
- 
-Next is to restart the php-fpm, As shown as below:
- 
+ ```
+# Next is to restart the php-fpm, As shown as below:
+ ```
 sudo systemctl restart php-fpm
- 
-Then after giving the domain name, we can be able to access phpmyadmin as follows:
-
+ ```
+# Then after giving the domain name, we can be able to access phpmyadmin as follows:
+```
 sudo chmod 777 /var/lib/php/session/
+```` 
  
  
  
  
  
- 
-Step 1 – Install MySQL on Amazon Linux
+# Step 1 – Install MySQL on Amazon Linux
+```
 sudo rpm -Uvh[ https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm](https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm)
  
 rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2022
- 
-After that run the following command to install the MySQL 5.7 packages on your systems. This will also install all other required dependencies.
+ ```
+# After that run the following command to install the MySQL 5.7 packages on your systems. This will also install all other required dependencies.
+```
 sudo yum install mysql-community-server
-Once the MySQL installation is completed on your Amazon Linux system. You need to enable the MySQL service to start on system boot. Also, start the service using the following commands:
+```
+# Once the MySQL installation is completed on your Amazon Linux system. You need to enable the MySQL service to start on system boot. Also, start the service using the following commands:
+```
 sudo systemctl enable mysqld 
 sudo systemctl start mysqld
 sudo grep 'temporary password' /var/log/mysqld.log 
+ ```
+2022-08-18T07:31:38.099501Z 1 [Note] A temporary password is generated for root@localhost: #######
  
-2022-08-18T07:31:38.099501Z 1 [Note] A temporary password is generated for root@localhost: ?iY.1GmJba=J
- 
-Step 2 – Post Installation Setup
+# Step 2 – Post Installation Setup
 The MySQL community server has been installed on your system. Now run the following command to apply security on the MySQL server. Simply execute the below command and follow the security wizard.
+```
 sudo mysql_secure_installation 
- 
+ ```
 Enter the root password found in the above step, then set a new password for the MySQL root account. Next, follow the onscreen instructions and Press Y for all other operations to apply improved security.
 Enter password for user root: [Enter current root password]
 New password: [Enter a new root password]
