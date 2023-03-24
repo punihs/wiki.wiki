@@ -1,7 +1,7 @@
 # Source:- https://www.microhost.com/docs/tutorial/how-to-install-latest-mysql-5-7-on-centos-7/
  
-# INSTALLATION OF MYSQL
-               To download the latest version of MySQL, add the MySQL Yum repository to the repository list of your respective Linux distribution system.
+# INSTALLATION OF MYSQL To download the latest version of MySQL, add the MySQL Yum repository to the repository list of your respective Linux distribution system.
+
 ```
 wget https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm
 ```
