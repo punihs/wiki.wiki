@@ -1,16 +1,19 @@
-Source:- https://www.microhost.com/docs/tutorial/how-to-install-latest-mysql-5-7-on-centos-7/
+# Source:- https://www.microhost.com/docs/tutorial/how-to-install-latest-mysql-5-7-on-centos-7/
  
-INSTALLATION OF MYSQL:
+# INSTALLATION OF MYSQL
                To download the latest version of MySQL, add the MySQL Yum repository to the repository list of your respective Linux distribution system.
-
+```
 wget https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm
- 
-You have downloaded the package with above command now for installation of those packages please use the following command:
+```
+# You have downloaded the package with above command now for installation of those packages please use the following command:
+```
 sudo yum localinstall mysql57-community-release-el7-11.noarch.rpm
+ ```
  
- 
-for the installation of MySql server.
+# for the installation of MySql server.
+```
 sudo yum install mysql-community-server -y 
+```
 the MySQL has been successfully installed. We will start the service of MySQL with the following command.
 sudo systemctl start mysqld
 Before proceeding further, we will copy the temporary password with the following command.
