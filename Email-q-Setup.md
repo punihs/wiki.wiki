@@ -9,6 +9,8 @@ npm run clear-db
 npm run migrate
 npm run dev
 npm run maildev
+
+npm install -g maildev && maildev
 pm2 start maildev
 ```
 
