@@ -132,24 +132,13 @@ Paste the following
 
 ```sh
 server {
- listen  80;
- server_name    ses.example.com;
- return         301 https://$server_name$request_uri;
-}
-
-server {
-  listen 443 ssl;
-  server_name ses.example.com;
-  ssl on;
-  ssl_certificate /etc/nginx/ssl/ssl-bundle.crt;
-  ssl_certificate_key /etc/nginx/ssl/example.com-ssl.key;
-
+  server_name subdomain.example.com;
     location / {
         # SendRawEmail with attachments limited to 10MB as per AWS SES Limits
         client_max_body_size 10M;
         proxy_pass http://127.0.0.1:1587;
     }
-  }
+}
 ```
 
 ```sh
