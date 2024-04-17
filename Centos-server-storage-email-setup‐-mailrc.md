@@ -7,3 +7,6 @@ set smtp-auth-password=<smtp-password>
 set ssl-verify=ignore
 set nss-config-dir=/etc/pki/nssdb/
 ```
+
+
+https://www.digitalocean.com/community/tutorials/how-to-send-e-mail-alerts-on-a-centos-vps-for-system-monitoring
