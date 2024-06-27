@@ -35,6 +35,7 @@ bench new-site frappe.shoppre.com
 
 install erpnext
 install hrms for hr module
+bench --site frappe.shoppre.com install-app hrms
 bench start
 
 ```
