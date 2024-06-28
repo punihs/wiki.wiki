@@ -33,8 +33,11 @@ bench init frappe-bench --frappe-branch version-13 --python python3.9
 cd frappe-bench
 bench new-site frappe.shoppre.com
 
-install erpnext
-install hrms for hr module
+## install erpnext
+bench get-app erpnext --branch version-13
+bench --site frappe.shoppre.com install-app erpnext
+##install hrms for hr module
+bench get-app hrms --branch version-13
 bench --site frappe.shoppre.com install-app hrms
 bench start
 
