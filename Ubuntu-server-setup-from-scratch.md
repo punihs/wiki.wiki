@@ -32,12 +32,6 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_rsa
 ```
 
-Remove firewalld - firewalld is default security module, we use iptables
-```
-sudo systemctl mask firewalld
-sudo systemctl stop firewalld
-sudo yum remove firewalld
-```
 
 22. install iptables
 ```
