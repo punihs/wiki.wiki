@@ -43,7 +43,7 @@ IPTables works on the basis of rules clean all rules by below commands
 sudo iptables -P INPUT ACCEPT
 sudo iptables -P OUTPUT ACCEPT
 sudo iptables -F
-``
+```
  keep established connections
 ```
 sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
