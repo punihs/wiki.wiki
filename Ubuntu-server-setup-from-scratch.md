@@ -33,13 +33,11 @@ sudo yum remove firewalld
 ```
 
 22. install iptables
-
-~~~
+```
 sudo apt-get install iptables-persistent
 sudo systemctl start iptables
 sudo systemctl enable iptables
 ```
-
 IPTables works on the basis of rules clean all rules by below commands
 ```
 sudo iptables -P INPUT ACCEPT
