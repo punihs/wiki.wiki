@@ -25,11 +25,47 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_rsa
 ```
 
+Remove firewalld - firewalld is default security module, we use iptables
+```
+sudo systemctl mask firewalld
+sudo systemctl stop firewalld
+sudo yum remove firewalld
+```
 
 22. install iptables
 
 ~~~
-sudo yum -y install iptables-services
+sudo apt-get install iptables-persistent
 sudo systemctl start iptables
 sudo systemctl enable iptables
+```
+
+IPTables works on the basis of rules clean all rules by below commands
+```
+sudo iptables -P INPUT ACCEPT
+sudo iptables -P OUTPUT ACCEPT
+sudo iptables -F
+``
+ keep established connections
+```
+sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+ssh port for all
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+```
+
+enable mysql port
+```
+sudo iptables -A INPUT -p tcp --dport 3306 -j ACCEPT
+```
+#loopback - means local network
+```
+sudo iptables -I INPUT 1 -i lo -j ACCEPT
+sudo iptables -A INPUT -j DROP # should be always at the last - drop all other traffic
+```
+ Finally Save Rules
+```
+sudo iptables-save | sudo tee /etc/iptables/rules.v4 > /dev/null
+sudo systemctl restart iptables
 ```
