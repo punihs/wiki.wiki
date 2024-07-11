@@ -11,7 +11,7 @@ sudo rm /etc/localtime
 sudo ln -s /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
 ```
 
-ADD host
+ADD git
 ```
 sudo apt-get install git -y
 git config --global user.name "$USER $(hostname)"
