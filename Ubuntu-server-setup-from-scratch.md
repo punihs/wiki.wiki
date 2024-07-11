@@ -1,3 +1,10 @@
+Create pulse user
+```
+adduser pulse
+passwd pulse
+su - pulse
+sudo ls /root
+
 setup IST
 ```
 sudo rm /etc/localtime
