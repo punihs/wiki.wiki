@@ -1,4 +1,4 @@
-Create pulse user
+**Create pulse user**
 ```
 adduser pulse
 passwd pulse
@@ -17,7 +17,20 @@ sudo apt-get install git -y
 git config --global user.name "$USER $(hostname)"
 git config --global user.email "$USER@$(hostname)"
 ```
+Disable root login keeping root user login open may lead to security issues, hacks
+```
+ sudo sed -i '/#PermitRootLogin yes/c\PermitRootLogin no' /etc/ssh/sshd_config
+    sudo systemctl restart sshd
+    Edit ssh config: 
+       sudo nano /etc/ssh/sshd_config
+    Change this line:
+       PasswordAuthentication no
+    to
+       PasswordAuthentication yes
+    Restart daemon: 
+    sudo systemctl restart sshd
 
+```
 Generate SSH key if u like to clone any repo or to use ssh-copy-id
 ```
 ssh-keygen -t rsa -b 4096 -C "$(git config --global user.email)"
