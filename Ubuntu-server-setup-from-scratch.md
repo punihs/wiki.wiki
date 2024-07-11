@@ -67,3 +67,8 @@ sudo iptables -A INPUT -j DROP # should be always at the last - drop all other t
 sudo iptables-save | sudo tee /etc/iptables/rules.v4 > /dev/null
 sudo systemctl restart iptables
 ```
+
+Install nginx 
+```
+sudo apt install nginx
+```
