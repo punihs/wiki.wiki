@@ -32,7 +32,7 @@ sudo systemctl reload nginx
 **Re-run Certbot**
 
 ```
-sudo certbot certonly --webroot -w /usr/share/nginx/html -d staging-ps-oms.shoppre.com
+sudo certbot certonly --webroot -w /usr/share/nginx/html -d subdomain.example.com
 
 ```
 
