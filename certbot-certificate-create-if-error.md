@@ -23,7 +23,7 @@ echo "test" | sudo tee /usr/share/nginx/html/.well-known/acme-challenge/test.txt
 **Verify that the file is accessible by visiting and You should see the word "test" if everything is set up correctly.**
 
 ```
-curl http://staging-ps-oms.shoppre.com/.well-known/acme-challenge/test.txt
+curl http://subdomain.example.com/.well-known/acme-challenge/test.txt
 sudo nginx -t
 sudo systemctl reload nginx
 
