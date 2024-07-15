@@ -13,14 +13,14 @@ server {
 
 ```
 
-** Create a Test File **
+**Create a Test File**
 ```
 sudo mkdir -p /usr/share/nginx/html/.well-known/acme-challenge
 echo "test" | sudo tee /usr/share/nginx/html/.well-known/acme-challenge/test.txt
 
 ```
 
-** Verify that the file is accessible by visiting and You should see the word "test" if everything is set up correctly. **
+**Verify that the file is accessible by visiting and You should see the word "test" if everything is set up correctly.**
 
 ```
 curl http://staging-ps-oms.shoppre.com/.well-known/acme-challenge/test.txt
@@ -29,11 +29,11 @@ sudo systemctl reload nginx
 
 ```
 
-** Re-run Certbot **
+**Re-run Certbot**
 
 ```
 sudo certbot certonly --webroot -w /usr/share/nginx/html -d staging-ps-oms.shoppre.com
 
 ```
 
-*** Now the certificate is created alter the path in nginx ***
+***Now the certificate is created alter the path in nginx***
