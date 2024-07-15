@@ -36,4 +36,4 @@ sudo certbot certonly --webroot -w /usr/share/nginx/html -d staging-ps-oms.shopp
 
 ```
 
-***Now the certificate is created alter the path in nginx***
+***Now the certificate is created alter the path in nginx conf file***
