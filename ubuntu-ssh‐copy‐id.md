@@ -1,4 +1,4 @@
-*** update sshd_config ***
+***update sshd_config***
 
 
 ```
@@ -7,7 +7,7 @@ ssh-copy-id ubuntu@hostname
 ```
 
 
-** PubkeyAuthentication and PasswordAuthentication to yes ***
+***PubkeyAuthentication and PasswordAuthentication to yes***
 ```
 sudo nano /etc/ssh/sshd_config
 
