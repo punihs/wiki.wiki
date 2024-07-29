@@ -1,4 +1,3 @@
-***update sshd_config***
 
 
 ```
@@ -6,6 +5,7 @@ cd .ssh
 ssh-copy-id ubuntu@hostname
 ```
 
+***update sshd_config***
 
 ***PubkeyAuthentication and PasswordAuthentication to yes***
 ```
