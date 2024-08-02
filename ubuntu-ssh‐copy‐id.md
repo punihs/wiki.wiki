@@ -1,5 +1,9 @@
 
-
+From jenkins user to ubuntu user
+```
+sudo -u jenkins /bin/bash
+cd to home
+```
 ```
 cd .ssh
 ssh-copy-id ubuntu@hostname
