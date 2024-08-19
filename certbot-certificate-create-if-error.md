@@ -38,4 +38,7 @@ sudo certbot certonly --webroot -w /usr/share/nginx/html -d subdomain.example.co
 
 ```
 
-***Now the certificate is created alter the path in nginx conf file***
+***Now certificate is created and restore the old configuration***
+```
+sudo nano subdomain.example.com
+```
