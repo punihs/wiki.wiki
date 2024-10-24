@@ -1,5 +1,8 @@
-# ubntu server setup
+##  ubntu server setup
 
 ```
-add user
+adduser pulse
+passwd pulse
+su - pulse
+sudo ls /root
 ```
