@@ -1,7 +1,13 @@
-Just Uncomment the following line putting
+Just comment the following line putting #
 
 ```
- # in /etc/ssl/openssl.cnf
+ sudo nano /etc/ssl/openssl.cnf
+
+```
+
+**Comment Below lines**
+```
+
 [openssl_init]
 #providers = provider_sect
 #ssl_conf = ssl_sect
