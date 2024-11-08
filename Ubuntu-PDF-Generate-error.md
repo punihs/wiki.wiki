@@ -1,4 +1,4 @@
-Just comment the following line putting #
+**Just comment the following line putting #**
 
 ```
  sudo nano /etc/ssl/openssl.cnf
