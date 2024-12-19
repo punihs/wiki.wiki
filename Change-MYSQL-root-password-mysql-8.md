@@ -28,11 +28,13 @@ The user table structure has changed.
 
 5. Update the root user password with these mysql commands
  mysql> UPDATE mysql.user SET authentication_string = PASSWORD('MyNewPassword') WHERE User = 'root' AND Host = 'localhost';
-mysql> FLUSH PRIVILEGES;
-
 
 5.1 Switch the Authentication Method to Password: Inside the MySQL shell, run:
 mysql>  ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'MyNewPassword';
+mysql> FLUSH PRIVILEGES;
+
+
+
 
 *** Edit ***
 
