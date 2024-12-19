@@ -11,7 +11,7 @@ grep 'temporary password' /var/log/mysqld.log http://dev.mysql.com/doc/refman/5.
 systemd is now used to look after mySQL instead of mysqld_safe (which is why you get the -bash: mysqld_safe: command not found error - it's not installed)
 
 The user table structure has changed.
-
+```
     but how you do it has changed.
 
 1. Stop mysql:
@@ -51,3 +51,5 @@ mysql> quit
 
 Try to login using your new password:
 7. mysql -u root -p 
+
+```
