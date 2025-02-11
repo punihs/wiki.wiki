@@ -1,18 +1,27 @@
-First we need to set this properties in old server (staging-mysql1.shoppre.com)
 
+Add configuration in both servers
+
+1. current live server
 **Edit and add below entries to file**
   ```sh 
 sudo nano ~/.my.cnf
 
 
 [mysqldump]
-host=staging-mysql1.shoppre.com
-user=pulse
+host=current live server
+user=root
 password='password'
+ ```
+
+
+2. Add configuration in new server
+
+  ```sh 
+sudo nano ~/.my.cnf
 
 [mysql]
 host=staging-mysql1.shoppre.com
-user=pulse
+user=root
 password='password'
  ```
 
