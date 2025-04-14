@@ -27,3 +27,8 @@ Time: $TIMESTAMP"
     echo "$MESSAGE" | mailx -s "$SUBJECT" "$EMAIL"
 done
 ```
+
+Run the following command to start watching folder
+```
+./folderchange_detect.sh
+```
